@@ -5,7 +5,7 @@ Aplicativo para celular Android que controla cobertura, prenhez e parto do reban
 **Abrir:** https://warley28.github.io/controle-do-gado/
 
 ## Instalar no celular
-1. Abra o link no Chrome, com internet (só na primeira vez).
+1. Abra o link no Chrome, com internet (só na primeira vez), e espere o aviso **Já pode usar sem internet**.
 2. Toque em **Instalar no celular**, ou no menu ⋮ do Chrome e em **Adicionar à tela inicial**.
 3. Para falar sem internet, baixe o português no teclado: Configurações do Gboard, Digitação por voz, Reconhecimento de fala off-line.
 

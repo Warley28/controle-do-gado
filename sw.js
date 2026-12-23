@@ -1,7 +1,7 @@
 /* Guarda o aplicativo no aparelho para abrir sem internet.
    Ao mudar qualquer arquivo, aumente a VERSAO. */
 const PREFIXO = 'controle-do-gado-';
-const VERSAO = PREFIXO + 'v1';
+const VERSAO = PREFIXO + 'v2';
 const ARQUIVOS = ['./', 'index.html', 'estilo.css', 'numeros.js', 'regras.js', 'app.js', 'manifest.webmanifest',
   'icones/icone-192.png', 'icones/icone-512.png', 'icones/mascara-512.png'];
 

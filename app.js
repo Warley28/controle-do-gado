@@ -440,6 +440,15 @@
   addEventListener('appinstalled', () => { instalar = null; guardarSempre(); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden && db && !rota().length && document.activeElement?.id !== 'frase') desenhar(); });
 
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(console.error);
+  // Guarda o aplicativo no aparelho. Com internet ruim pode falhar: tenta de novo e avisa quando ficar pronto.
+  if ('serviceWorker' in navigator) {
+    const sw = navigator.serviceWorker, deNovo = () => setTimeout(guardarApp, 15000);
+    const guardarApp = () => sw.register('sw.js').then(r => {
+      const n = r.installing;
+      if (n && !r.active) n.addEventListener('statechange', () => { if (n.state === 'redundant') deNovo(); });
+    }).catch(e => { console.error(e); if (!sw.controller) deNovo(); });
+    if (!sw.controller) sw.ready.then(() => avisar('Pronto! Já pode usar sem internet.'));
+    guardarApp();
+  }
   carregar().then(desenhar).catch(e => { console.error(e); $app.innerHTML = '<main><p class="nota">Não consegui abrir os dados. Feche o aplicativo e abra de novo.</p></main>'; });
 })();
